@@ -1,0 +1,1472 @@
+/* ==========================================================================
+   VARIABLES — MATERIAL 3 EXPRESSIVE + CLAROSCURO ROMÁNTICO / GÓTICO
+   ========================================================================== */
+:root {
+  --wine-base: #590C15;
+  --wine-lit: #7A1421;
+  --wine-deep: #240307;
+  --wine-abyss: #160104;
+
+  /* Paleta pastel cálida derivada del vino profundo */
+  --rose-pastel: #F4C2C2;
+  --peach-cinnamon: #F5D0C5;
+  --lavender-pale: #E2CFEA;
+  --ivory: #FAF3E0;
+  --ivory-soft: rgba(250, 243, 224, 0.82);
+
+  /* Superficies cristal esmerilado */
+  --glass-surface: rgba(102, 16, 27, 0.56);
+  --glass-surface-hover: rgba(126, 22, 35, 0.68);
+  --glass-surface-opened: rgba(66, 9, 16, 0.62);
+  --glass-surface-locked: rgba(54, 7, 13, 0.66);
+  --glass-border: rgba(245, 208, 197, 0.28);
+  --glass-border-strong: rgba(244, 194, 194, 0.58);
+
+  /* Curvas elásticas (spring) estilo Android 17 / Material 3 Expressive */
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --spring-soft: cubic-bezier(0.22, 1.35, 0.36, 1);
+
+  --font-serif: 'Times New Roman', Times, serif;
+  --radius-card: 26px;
+  --radius-grand: 32px;
+  --radius-modal: 32px;
+  --radius-panel: 26px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-serif);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  /* Claroscuro renacentista centrado sobre #590C15 */
+  background:
+    radial-gradient(ellipse 75% 48% at 50% 8%, rgba(150, 28, 44, 0.55) 0%, transparent 68%),
+    radial-gradient(circle at 50% 42%, var(--wine-base) 0%, #3E070E 58%, var(--wine-deep) 100%);
+  background-color: var(--wine-base);
+  background-attachment: fixed;
+  color: var(--ivory);
+  font-family: var(--font-serif);
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-serif);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   ATMÓSFERA CLAROSCURO Y ORBES DE COLOR PARA DESENFOQUE DE CRISTAL
+   ========================================================================== */
+.bg-atmosphere {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  background-image:
+    radial-gradient(1.5px 1.5px at 14% 20%, rgba(245, 208, 197, 0.35), transparent),
+    radial-gradient(1.2px 1.2px at 84% 15%, rgba(226, 207, 234, 0.3), transparent),
+    radial-gradient(1.5px 1.5px at 72% 70%, rgba(244, 194, 194, 0.28), transparent),
+    radial-gradient(1px 1px at 24% 82%, rgba(250, 243, 224, 0.24), transparent),
+    radial-gradient(1.5px 1.5px at 90% 52%, rgba(245, 208, 197, 0.24), transparent);
+}
+
+/* Viñeta dramática estilo pintura clásica oscura */
+.bg-atmosphere::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 35%, transparent 45%, rgba(16, 1, 4, 0.62) 100%);
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(85px);
+  opacity: 0.24;
+  animation: floatOrb 18s ease-in-out infinite alternate;
+}
+
+.orb-rose {
+  width: 380px;
+  height: 380px;
+  background: var(--rose-pastel);
+  top: 12%;
+  left: -8%;
+}
+
+.orb-lavender {
+  width: 420px;
+  height: 420px;
+  background: var(--lavender-pale);
+  top: 46%;
+  right: -10%;
+  animation-delay: -6s;
+}
+
+.orb-peach {
+  width: 340px;
+  height: 340px;
+  background: var(--peach-cinnamon);
+  bottom: -6%;
+  left: 28%;
+  opacity: 0.16;
+  animation-delay: -11s;
+}
+
+@keyframes floatOrb {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(28px, -24px) scale(1.08); }
+}
+
+/* ==========================================================================
+   BANNER DE MODO PRUEBA (CRISTAL ESMERILADO)
+   ========================================================================== */
+.debug-banner {
+  position: relative;
+  z-index: 20;
+  background: rgba(36, 3, 7, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--glass-border);
+  color: var(--peach-cinnamon);
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+  padding: 9px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.debug-reset-btn {
+  background: rgba(244, 194, 194, 0.12);
+  border: 1px solid rgba(244, 194, 194, 0.42);
+  color: var(--ivory);
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: transform 0.35s var(--spring), background 0.25s ease, border-color 0.25s ease;
+}
+
+.debug-reset-btn:hover {
+  background: rgba(244, 194, 194, 0.26);
+  border-color: var(--rose-pastel);
+  transform: scale(1.05);
+}
+
+/* ==========================================================================
+   CONTENEDOR PRINCIPAL Y ENCABEZADO
+   ========================================================================== */
+.page-wrapper {
+  position: relative;
+  z-index: 1;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 42px 22px 110px;
+}
+
+.hero-header {
+  text-align: center;
+  max-width: 740px;
+  margin: 0 auto 46px;
+}
+
+.header-crest {
+  color: var(--peach-cinnamon);
+  margin-bottom: 10px;
+  opacity: 0.88;
+}
+
+.eyebrow {
+  color: var(--rose-pastel);
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  font-size: 0.78rem;
+  margin-bottom: 10px;
+}
+
+.main-title {
+  font-size: clamp(2.25rem, 5.2vw, 3.65rem);
+  font-weight: 400;
+  color: var(--ivory);
+  letter-spacing: 0.03em;
+  line-height: 1.14;
+  margin-bottom: 14px;
+  text-shadow: 0 6px 26px rgba(16, 1, 4, 0.75);
+}
+
+.main-title::after {
+  content: "";
+  display: block;
+  width: 112px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--rose-pastel), var(--peach-cinnamon), transparent);
+  margin: 18px auto 0;
+}
+
+.subtitle {
+  color: var(--ivory-soft);
+  font-size: 1.07rem;
+  font-style: italic;
+  max-width: 570px;
+  margin: 0 auto 30px;
+}
+
+/* ==========================================================================
+   CONTADOR REGRESIVO (CÁPSULA CRISTAL MATERIAL 3 EXPRESSIVE)
+   ========================================================================== */
+.countdown-box {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(145deg, rgba(115, 19, 30, 0.58), rgba(40, 4, 9, 0.68));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: 28px;
+  padding: 18px 34px;
+  margin-bottom: 26px;
+  box-shadow:
+    0 18px 40px rgba(16, 1, 4, 0.48),
+    inset 0 1px 0 rgba(250, 243, 224, 0.2),
+    inset 0 0 28px rgba(244, 194, 194, 0.08);
+  transition: transform 0.45s var(--spring), box-shadow 0.35s ease;
+}
+
+.countdown-box:hover {
+  transform: translateY(-2px) scale(1.015);
+  box-shadow:
+    0 22px 46px rgba(16, 1, 4, 0.55),
+    0 0 26px rgba(244, 194, 194, 0.14),
+    inset 0 1px 0 rgba(250, 243, 224, 0.25);
+}
+
+.countdown-label {
+  color: var(--peach-cinnamon);
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.countdown-grid {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.countdown-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 54px;
+}
+
+.countdown-number {
+  font-size: clamp(1.5rem, 3.1vw, 2.1rem);
+  color: var(--ivory);
+  font-weight: 400;
+  line-height: 1.08;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 12px rgba(16, 1, 4, 0.6);
+}
+
+.countdown-caption {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: var(--lavender-pale);
+  margin-top: 3px;
+}
+
+.countdown-sep {
+  color: var(--rose-pastel);
+  opacity: 0.65;
+  font-size: 1.45rem;
+  transform: translateY(-8px);
+}
+
+/* ==========================================================================
+   BOTÓN EXPRESSIVE (CÁPSULA PASTEL + CRISTAL)
+   ========================================================================== */
+.header-actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+
+.btn-expressive {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: linear-gradient(145deg, rgba(244, 194, 194, 0.22), rgba(226, 207, 234, 0.12));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--ivory);
+  border: 1px solid rgba(245, 208, 197, 0.55);
+  border-radius: 999px;
+  padding: 12px 30px;
+  font-size: 1.04rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow:
+    0 10px 26px rgba(16, 1, 4, 0.42),
+    inset 0 1px 0 rgba(250, 243, 224, 0.28);
+  transition:
+    transform 0.45s var(--spring),
+    background 0.28s ease,
+    box-shadow 0.3s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.btn-expressive:hover {
+  background: linear-gradient(135deg, var(--rose-pastel), var(--peach-cinnamon));
+  color: var(--wine-deep);
+  border-color: var(--ivory);
+  transform: translateY(-3px) scale(1.04);
+  box-shadow:
+    0 16px 34px rgba(16, 1, 4, 0.5),
+    0 0 24px rgba(244, 194, 194, 0.34);
+}
+
+.btn-expressive:active {
+  transform: scale(0.96);
+}
+
+.btn-icon {
+  font-size: 1.1rem;
+}
+
+/* ==========================================================================
+   CUADRÍCULA DEL CALENDARIO (6x5 ESCRITORIO / 3x10 CELULAR)
+   ========================================================================== */
+.calendar-section {
+  width: 100%;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-auto-rows: 136px;
+  grid-auto-flow: dense;
+  gap: 16px;
+}
+
+@media (max-width: 768px) {
+  .calendar-grid {
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 108px;
+    gap: 12px;
+  }
+
+  .countdown-box {
+    padding: 15px 20px;
+    width: 100%;
+    max-width: 350px;
+  }
+
+  .countdown-unit {
+    min-width: 44px;
+  }
+}
+
+/* ==========================================================================
+   CAJAS DE REGALO (MATERIAL 3 EXPRESSIVE + FILIGRANA CLÁSICA / GÓTICA)
+   ========================================================================== */
+.gift-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(155deg, rgba(132, 22, 35, 0.62) 0%, var(--glass-surface) 55%, rgba(44, 5, 10, 0.72) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  color: var(--ivory);
+  cursor: pointer;
+  overflow: hidden;
+  padding: 14px;
+  text-align: center;
+  box-shadow:
+    0 12px 28px rgba(16, 1, 4, 0.45),
+    inset 0 1px 0 rgba(250, 243, 224, 0.2),
+    inset 0 -10px 24px rgba(16, 1, 4, 0.35);
+  transition:
+    transform 0.5s var(--spring),
+    box-shadow 0.35s ease,
+    border-color 0.3s ease,
+    background 0.3s ease;
+  user-select: none;
+}
+
+/* Cajas especiales (7, 14, 18 y 24) */
+.gift-box--wide {
+  grid-column: span 2;
+}
+
+.gift-box--tall {
+  grid-row: span 2;
+}
+
+.gift-box--grand {
+  grid-column: span 2;
+  grid-row: span 2;
+  border-radius: var(--radius-grand);
+  background: linear-gradient(
+    148deg,
+    rgba(150, 26, 41, 0.68) 0%,
+    rgba(95, 13, 23, 0.66) 56%,
+    rgba(42, 4, 9, 0.8) 100%
+  );
+  border-color: rgba(245, 208, 197, 0.52);
+}
+
+/* Marco interior fino estilo retablo clásico / gótico */
+.gift-box::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(245, 208, 197, 0.16);
+  border-radius: calc(var(--radius-card) - 7px);
+  pointer-events: none;
+  transition: border-color 0.3s ease;
+}
+
+.gift-box--grand::after {
+  inset: 9px;
+  border-radius: calc(var(--radius-grand) - 9px);
+  border-color: rgba(244, 194, 194, 0.28);
+}
+
+/* Esquinas ornamentadas sutiles en cada caja */
+.gift-filigree {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  color: var(--peach-cinnamon);
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity 0.3s ease, transform 0.45s var(--spring);
+}
+
+.gift-filigree--tl {
+  top: 10px;
+  left: 10px;
+}
+
+.gift-filigree--br {
+  bottom: 10px;
+  right: 10px;
+  transform: rotate(180deg);
+}
+
+/* Lazos de regalo translúcidos en pastel cálido */
+.gift-ribbon-v,
+.gift-ribbon-h {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.3s ease;
+}
+
+.gift-ribbon-v {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 11px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(244, 194, 194, 0.11) 25%,
+    rgba(245, 208, 197, 0.22) 50%,
+    rgba(244, 194, 194, 0.11) 75%,
+    transparent
+  );
+  border-left: 1px solid rgba(245, 208, 197, 0.14);
+  border-right: 1px solid rgba(245, 208, 197, 0.14);
+}
+
+.gift-ribbon-h {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 11px;
+  transform: translateY(-50%);
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(244, 194, 194, 0.11) 25%,
+    rgba(245, 208, 197, 0.22) 50%,
+    rgba(244, 194, 194, 0.11) 75%,
+    transparent
+  );
+  border-top: 1px solid rgba(245, 208, 197, 0.14);
+  border-bottom: 1px solid rgba(245, 208, 197, 0.14);
+}
+
+.gift-content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.gift-number {
+  font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+  font-weight: 400;
+  color: var(--ivory);
+  line-height: 1;
+  text-shadow: 0 3px 12px rgba(16, 1, 4, 0.65);
+  transition: transform 0.45s var(--spring), color 0.25s ease;
+}
+
+.gift-box--grand .gift-number {
+  font-size: clamp(2.5rem, 4.2vw, 3.35rem);
+  color: var(--peach-cinnamon);
+}
+
+.gift-status-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rose-pastel);
+  opacity: 0.95;
+}
+
+/* Interacción Spring al pasar el cursor y pulsar */
+.gift-box.is-unlocked:hover {
+  transform: translateY(-6px) scale(1.028);
+  border-color: var(--glass-border-strong);
+  background: linear-gradient(155deg, rgba(154, 28, 44, 0.72) 0%, var(--glass-surface-hover) 58%, rgba(56, 7, 13, 0.76) 100%);
+  box-shadow:
+    0 22px 42px rgba(16, 1, 4, 0.56),
+    0 0 26px rgba(244, 194, 194, 0.22),
+    inset 0 1px 0 rgba(250, 243, 224, 0.3);
+}
+
+.gift-box.is-unlocked:hover::after {
+  border-color: rgba(245, 208, 197, 0.34);
+}
+
+.gift-box.is-unlocked:hover .gift-filigree {
+  opacity: 0.85;
+}
+
+.gift-box.is-unlocked:hover .gift-number {
+  transform: scale(1.06);
+}
+
+.gift-box:active {
+  transform: scale(0.96);
+}
+
+/* Día actual con aura luminosa pastel-marfil */
+.gift-box.is-today {
+  border-color: var(--peach-cinnamon);
+  animation: pastelAura 3.4s ease-in-out infinite;
+}
+
+.gift-box.is-today .gift-number {
+  color: var(--peach-cinnamon);
+}
+
+@keyframes pastelAura {
+  0%, 100% {
+    box-shadow:
+      0 14px 32px rgba(16, 1, 4, 0.48),
+      0 0 18px rgba(245, 208, 197, 0.32),
+      inset 0 1px 0 rgba(250, 243, 224, 0.3);
+  }
+  50% {
+    box-shadow:
+      0 16px 38px rgba(16, 1, 4, 0.54),
+      0 0 32px rgba(244, 194, 194, 0.55),
+      0 0 12px rgba(226, 207, 234, 0.35),
+      inset 0 1px 0 rgba(250, 243, 224, 0.42);
+  }
+}
+
+/* Estado: Bloqueada */
+.gift-box.is-locked {
+  background: linear-gradient(155deg, rgba(72, 10, 18, 0.68) 0%, var(--glass-surface-locked) 62%, rgba(28, 3, 7, 0.78) 100%);
+  border-color: rgba(226, 207, 234, 0.18);
+}
+
+.gift-box.is-locked .gift-number {
+  color: rgba(250, 243, 224, 0.68);
+}
+
+.gift-box.is-locked:hover {
+  transform: translateY(-2px);
+  border-color: rgba(244, 194, 194, 0.34);
+}
+
+.lock-badge {
+  position: absolute;
+  top: 11px;
+  right: 12px;
+  z-index: 3;
+  color: rgba(226, 207, 234, 0.78);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Estado: Ya abierto (guardado en localStorage) */
+.gift-box.is-opened {
+  background: linear-gradient(155deg, rgba(84, 12, 21, 0.6) 0%, var(--glass-surface-opened) 60%, rgba(30, 3, 8, 0.74) 100%);
+  border-color: rgba(226, 207, 234, 0.34);
+}
+
+.gift-box.is-opened .gift-ribbon-v,
+.gift-box.is-opened .gift-ribbon-h {
+  opacity: 0.28;
+}
+
+.opened-badge {
+  position: absolute;
+  top: 10px;
+  right: 11px;
+  z-index: 3;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--lavender-pale);
+  border: 1px solid rgba(226, 207, 234, 0.36);
+  background: rgba(36, 3, 7, 0.58);
+  backdrop-filter: blur(8px);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+/* Animación de vibración elástica al tocar casilla bloqueada */
+.gift-box.is-shaking {
+  animation: vibrar 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes vibrar {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-7px) rotate(-1.8deg); }
+  30% { transform: translateX(7px) rotate(1.8deg); }
+  45% { transform: translateX(-5px) rotate(-1.1deg); }
+  60% { transform: translateX(5px) rotate(1.1deg); }
+  75% { transform: translateX(-3px); }
+}
+
+/* ==========================================================================
+   MODALES (CRISTAL ESMERILADO + FILIGRANAS CLÁSICAS + SPRING)
+   ========================================================================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(16, 1, 4, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.25s ease;
+}
+
+.modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 610px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: linear-gradient(162deg, rgba(108, 17, 28, 0.76) 0%, rgba(64, 9, 16, 0.82) 55%, rgba(34, 3, 8, 0.88) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(245, 208, 197, 0.45);
+  border-radius: var(--radius-modal);
+  padding: 44px 36px 36px;
+  color: var(--ivory);
+  box-shadow:
+    0 28px 70px rgba(10, 0, 2, 0.72),
+    0 0 42px rgba(244, 194, 194, 0.16),
+    inset 0 1px 0 rgba(250, 243, 224, 0.24);
+  text-align: center;
+  animation: modalSpringIn 0.48s var(--spring);
+}
+
+.modal-card--wide {
+  max-width: 730px;
+}
+
+/* Marco interior delicado */
+.modal-card::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(244, 194, 194, 0.2);
+  border-radius: calc(var(--radius-modal) - 10px);
+  pointer-events: none;
+}
+
+/* Esquinas ornamentadas estilo gótico-renacentista en modales */
+.corner-ornament {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  color: var(--peach-cinnamon);
+  opacity: 0.65;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.corner-tl { top: 16px; left: 16px; }
+.corner-tr { top: 16px; right: 16px; transform: scaleX(-1); }
+.corner-bl { bottom: 16px; left: 16px; transform: scaleY(-1); }
+.corner-br { bottom: 16px; right: 16px; transform: scale(-1); }
+
+.modal-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 4;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 208, 197, 0.42);
+  background: rgba(36, 3, 7, 0.65);
+  backdrop-filter: blur(8px);
+  color: var(--peach-cinnamon);
+  font-size: 1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.4s var(--spring), background 0.22s ease, color 0.22s ease;
+}
+
+.modal-close:hover {
+  background: var(--rose-pastel);
+  color: var(--wine-deep);
+  transform: rotate(90deg) scale(1.08);
+}
+
+.modal-ornament {
+  color: var(--rose-pastel);
+  font-size: 1.3rem;
+  margin-bottom: 6px;
+}
+
+.modal-badge {
+  color: var(--peach-cinnamon);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  margin-bottom: 8px;
+}
+
+.modal-title {
+  font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+  font-weight: 400;
+  color: var(--ivory);
+  margin-bottom: 22px;
+  line-height: 1.22;
+}
+
+.modal-image-wrapper {
+  position: relative;
+  z-index: 2;
+  margin: 0 auto 22px;
+  max-width: 460px;
+  width: fit-content;
+  border: 1px solid rgba(245, 208, 197, 0.34);
+  border-radius: 22px;
+  padding: 7px;
+  background: rgba(36, 3, 7, 0.55);
+  box-shadow: 0 12px 28px rgba(16, 1, 4, 0.45);
+}
+
+.modal-image-wrapper img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 380px;
+  object-fit: contain;
+  border-radius: 16px;
+}
+
+.modal-text {
+  position: relative;
+  z-index: 2;
+  font-size: 1.09rem;
+  line-height: 1.85;
+  color: var(--ivory);
+  white-space: pre-line;
+  text-align: left;
+  padding: 6px 10px;
+  max-width: 52ch;
+  margin: 0 auto;
+}
+
+.modal-link-wrapper {
+  position: relative;
+  z-index: 2;
+  margin-top: 26px;
+}
+
+/* Pestañas y visor dentro del Modal de Poemas */
+.poems-unlock-status {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  margin: -10px auto 16px;
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: rgba(244, 194, 194, 0.12);
+  border: 1px solid rgba(245, 208, 197, 0.28);
+  color: var(--peach-cinnamon);
+  font-size: 0.84rem;
+  letter-spacing: 0.04em;
+}
+
+.poems-tabs {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  max-height: 138px;
+  overflow-y: auto;
+  padding: 4px 6px;
+}
+
+.poems-tabs::-webkit-scrollbar {
+  width: 5px;
+}
+
+.poems-tabs::-webkit-scrollbar-thumb {
+  background: rgba(244, 194, 194, 0.35);
+  border-radius: 999px;
+}
+
+.poem-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(36, 3, 7, 0.54);
+  border: 1px solid rgba(226, 207, 234, 0.28);
+  color: var(--ivory-soft);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: transform 0.35s var(--spring), background 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+.poem-tab-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--rose-pastel);
+}
+
+.poem-tab-btn.is-locked {
+  background: rgba(28, 3, 7, 0.45);
+  border-color: rgba(226, 207, 234, 0.18);
+  color: rgba(250, 243, 224, 0.58);
+}
+
+.poem-tab-btn.is-locked:hover {
+  border-color: rgba(226, 207, 234, 0.4);
+}
+
+.poem-tab-btn.is-active {
+  background: linear-gradient(135deg, var(--rose-pastel), var(--lavender-pale));
+  color: var(--wine-deep);
+  border-color: var(--ivory);
+  transform: scale(1.04);
+}
+
+.poem-tab-btn.is-locked.is-active {
+  background: rgba(226, 207, 234, 0.2);
+  color: var(--ivory);
+  border-color: var(--lavender-pale);
+}
+
+.poem-tab-btn.is-shaking {
+  animation: vibrar 0.44s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.poem-locked-content {
+  padding: 14px 8px 6px;
+}
+
+.poem-locked-icon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(226, 207, 234, 0.12);
+  border: 1px solid rgba(226, 207, 234, 0.34);
+  color: var(--lavender-pale);
+  box-shadow: 0 10px 24px rgba(16, 1, 4, 0.35);
+}
+
+.poem-locked-hint {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--ivory-soft);
+  max-width: 44ch;
+  margin: 0 auto;
+  font-style: italic;
+}
+
+.poem-stage {
+  position: relative;
+  z-index: 2;
+  background: rgba(36, 3, 7, 0.46);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(245, 208, 197, 0.24);
+  border-radius: 24px;
+  padding: 26px 24px 22px;
+  box-shadow: inset 0 1px 0 rgba(250, 243, 224, 0.14);
+}
+
+.poem-stage-title {
+  font-size: 1.38rem;
+  font-weight: 400;
+  color: var(--peach-cinnamon);
+  margin-bottom: 4px;
+}
+
+.poem-stage-dedication {
+  font-size: 0.94rem;
+  font-style: italic;
+  color: var(--lavender-pale);
+  margin-bottom: 18px;
+}
+
+.poem-stage-body {
+  font-size: 1.09rem;
+  line-height: 1.92;
+  white-space: pre-line;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  color: var(--ivory);
+  text-align: center;
+  max-width: 54ch;
+  margin: 0 auto;
+}
+
+.poem-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(245, 208, 197, 0.18);
+}
+
+.poem-nav-btn {
+  background: rgba(244, 194, 194, 0.12);
+  border: 1px solid rgba(245, 208, 197, 0.34);
+  color: var(--ivory);
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  cursor: pointer;
+  transition: transform 0.35s var(--spring), background 0.2s ease, color 0.2s ease;
+}
+
+.poem-nav-btn:hover {
+  background: var(--rose-pastel);
+  color: var(--wine-deep);
+  transform: scale(1.04);
+}
+
+.poem-nav-btn:active {
+  transform: scale(0.95);
+}
+
+.poem-counter {
+  font-size: 0.84rem;
+  color: var(--peach-cinnamon);
+  letter-spacing: 0.08em;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalSpringIn {
+  0% { opacity: 0; transform: translateY(22px) scale(0.9); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 520px) {
+  .modal-card {
+    padding: 38px 20px 28px;
+    border-radius: 26px;
+  }
+
+  .modal-text {
+    font-size: 1rem;
+    padding: 4px 2px;
+  }
+}
+
+/* ==========================================================================
+   REPRODUCTOR DE MÚSICA LOCAL COLAPSABLE (MATERIAL 3 EXPRESSIVE)
+   ========================================================================== */
+.music-widget {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 900;
+  width: 332px;
+  max-width: calc(100vw - 36px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.music-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: linear-gradient(145deg, rgba(115, 19, 30, 0.72), rgba(40, 4, 9, 0.82));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--peach-cinnamon);
+  border: 1px solid rgba(245, 208, 197, 0.45);
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 0.94rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  max-width: 100%;
+  box-shadow:
+    0 12px 30px rgba(16, 1, 4, 0.55),
+    inset 0 1px 0 rgba(250, 243, 224, 0.22);
+  transition: transform 0.45s var(--spring), box-shadow 0.3s ease, border-color 0.25s ease;
+}
+
+.music-toggle-btn:hover {
+  transform: translateY(-3px) scale(1.04);
+  border-color: var(--rose-pastel);
+  box-shadow:
+    0 16px 36px rgba(16, 1, 4, 0.62),
+    0 0 20px rgba(244, 194, 194, 0.28);
+}
+
+.music-toggle-btn:active {
+  transform: scale(0.96);
+}
+
+.music-toggle-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 190px;
+}
+
+.music-widget.is-playing .music-note {
+  color: var(--rose-pastel);
+  animation: notePulse 1.6s ease-in-out infinite;
+}
+
+@keyframes notePulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.22); opacity: 1; }
+}
+
+.music-panel {
+  position: relative;
+  width: 100%;
+  margin-top: 10px;
+  background: linear-gradient(158deg, rgba(108, 17, 28, 0.78) 0%, rgba(56, 7, 13, 0.86) 55%, rgba(30, 3, 7, 0.92) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(245, 208, 197, 0.38);
+  border-radius: 28px;
+  padding: 18px 18px 16px;
+  box-shadow:
+    0 24px 52px rgba(10, 0, 2, 0.72),
+    0 0 28px rgba(244, 194, 194, 0.14),
+    inset 0 1px 0 rgba(250, 243, 224, 0.22);
+  transform-origin: bottom right;
+  animation: modalSpringIn 0.4s var(--spring);
+}
+
+.music-panel::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(244, 194, 194, 0.16);
+  border-radius: 22px;
+  pointer-events: none;
+}
+
+.music-widget.is-collapsed .music-panel {
+  display: none;
+}
+
+.music-panel-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  color: var(--peach-cinnamon);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+}
+
+.music-panel-title-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.music-panel-dot {
+  color: var(--rose-pastel);
+  font-size: 0.8rem;
+}
+
+.music-list-btn {
+  background: rgba(226, 207, 234, 0.12);
+  color: var(--lavender-pale);
+  font-size: 0.78rem;
+  border: 1px solid rgba(226, 207, 234, 0.3);
+  padding: 3px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.35s var(--spring), background 0.2s ease, color 0.2s ease;
+}
+
+.music-list-btn:hover {
+  background: var(--lavender-pale);
+  color: var(--wine-deep);
+  transform: scale(1.05);
+}
+
+.music-now-playing {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin-bottom: 14px;
+  padding: 0 4px;
+}
+
+.music-track-title {
+  color: var(--ivory);
+  font-size: 1.05rem;
+  line-height: 1.3;
+  margin-bottom: 3px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-shadow: 0 2px 10px rgba(16, 1, 4, 0.65);
+}
+
+.music-track-status {
+  color: var(--rose-pastel);
+  font-size: 0.76rem;
+  font-style: italic;
+  opacity: 0.88;
+}
+
+/* Barra de progreso Material 3 Expressive */
+.music-progress-block {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 14px;
+}
+
+.music-progress {
+  --progress: 0%;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--rose-pastel) 0%,
+    var(--peach-cinnamon) var(--progress),
+    rgba(250, 243, 224, 0.18) var(--progress),
+    rgba(250, 243, 224, 0.18) 100%
+  );
+  outline: none;
+  cursor: pointer;
+  transition: height 0.2s ease;
+}
+
+.music-progress:hover {
+  height: 8px;
+}
+
+.music-progress::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--ivory);
+  border: 2px solid var(--rose-pastel);
+  box-shadow: 0 2px 10px rgba(16, 1, 4, 0.6);
+  cursor: pointer;
+  transition: transform 0.3s var(--spring);
+}
+
+.music-progress::-webkit-slider-thumb:hover {
+  transform: scale(1.24);
+}
+
+.music-progress::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--ivory);
+  border: 2px solid var(--rose-pastel);
+  box-shadow: 0 2px 10px rgba(16, 1, 4, 0.6);
+  cursor: pointer;
+}
+
+.music-time-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 0.74rem;
+  color: var(--ivory-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Controles Play/Pausa, Anterior, Siguiente */
+.music-controls {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.music-ctrl-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 208, 197, 0.3);
+  background: rgba(250, 243, 224, 0.08);
+  color: var(--ivory);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.42s var(--spring), background 0.22s ease, border-color 0.22s ease;
+}
+
+.music-ctrl-btn:hover {
+  background: rgba(244, 194, 194, 0.22);
+  border-color: var(--rose-pastel);
+  transform: scale(1.1);
+}
+
+.music-ctrl-btn:active {
+  transform: scale(0.92);
+}
+
+.music-play-btn {
+  width: 56px;
+  height: 52px;
+  border-radius: 20px;
+  border: 1px solid rgba(250, 243, 224, 0.55);
+  background: linear-gradient(135deg, var(--rose-pastel), var(--peach-cinnamon));
+  color: var(--wine-deep);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow:
+    0 10px 24px rgba(16, 1, 4, 0.48),
+    0 0 18px rgba(244, 194, 194, 0.28);
+  transition: transform 0.45s var(--spring), border-radius 0.35s var(--spring), box-shadow 0.25s ease;
+}
+
+.music-play-btn:hover {
+  transform: scale(1.08);
+  border-radius: 26px;
+  box-shadow:
+    0 14px 30px rgba(16, 1, 4, 0.56),
+    0 0 26px rgba(244, 194, 194, 0.42);
+}
+
+.music-play-btn:active {
+  transform: scale(0.93);
+}
+
+/* Lista desplegable de canciones de la carpeta musica */
+.music-tracklist {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(245, 208, 197, 0.2);
+  max-height: 175px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.music-tracklist::-webkit-scrollbar {
+  width: 5px;
+}
+
+.music-tracklist::-webkit-scrollbar-thumb {
+  background: rgba(244, 194, 194, 0.35);
+  border-radius: 999px;
+}
+
+.music-track-item {
+  width: 100%;
+  text-align: left;
+  background: rgba(36, 3, 7, 0.42);
+  border: 1px solid transparent;
+  color: var(--ivory-soft);
+  padding: 7px 12px;
+  border-radius: 14px;
+  font-size: 0.83rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.3s var(--spring);
+}
+
+.music-track-item:hover {
+  background: rgba(244, 194, 194, 0.16);
+  border-color: rgba(245, 208, 197, 0.26);
+  transform: translateX(2px);
+}
+
+.music-track-item.is-active {
+  background: linear-gradient(135deg, rgba(244, 194, 194, 0.26), rgba(226, 207, 234, 0.18));
+  border-color: rgba(244, 194, 194, 0.55);
+  color: var(--ivory);
+}
+
+.music-track-num {
+  color: var(--peach-cinnamon);
+  font-size: 0.74rem;
+  min-width: 18px;
+}
+
+.music-track-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   TOAST EMERGENTE (CRISTAL ESMERILADO + SPRING)
+   ========================================================================== */
+.toast-container {
+  position: fixed;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+  width: min(92vw, 450px);
+}
+
+.toast {
+  background: linear-gradient(150deg, rgba(118, 20, 32, 0.82) 0%, rgba(44, 5, 10, 0.88) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--ivory);
+  border: 1px solid rgba(244, 194, 194, 0.55);
+  border-radius: 999px;
+  padding: 13px 24px;
+  font-size: 0.98rem;
+  text-align: center;
+  box-shadow:
+    0 18px 40px rgba(10, 0, 2, 0.65),
+    0 0 22px rgba(244, 194, 194, 0.22),
+    inset 0 1px 0 rgba(250, 243, 224, 0.22);
+  animation: toastSpringIn 0.42s var(--spring) forwards;
+}
+
+.toast.is-leaving {
+  animation: toastOut 0.24s ease forwards;
+}
+
+@keyframes toastSpringIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.92); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes toastOut {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(10px) scale(0.96); }
+}
+
+/* ==========================================================================
+   PIE DE PÁGINA Y SCROLLBAR SUTIL
+   ========================================================================== */
+.site-footer {
+  text-align: center;
+  margin-top: 56px;
+  color: rgba(250, 243, 224, 0.58);
+  font-size: 0.88rem;
+  letter-spacing: 0.12em;
+}
+
+.modal-card::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-card::-webkit-scrollbar-thumb {
+  background: rgba(244, 194, 194, 0.35);
+  border-radius: 999px;
+}
